@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel Keyboard Shortcuts - Excel Mastery</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .shortcuts-section {
+            padding: var(--spacing-3xl) 0;
+            background: linear-gradient(180deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
+        }
+
+        .shortcuts-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .shortcuts-section .section-title,
+        .shortcuts-section .section-subtitle {
+            color: var(--color-white);
+        }
+
+        .shortcut-category {
+            background: var(--color-white);
+            border-radius: var(--radius-xl);
+            margin-bottom: var(--spacing-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .category-header {
+            background: var(--color-primary);
+            color: var(--color-white);
+            padding: var(--spacing-lg) var(--spacing-xl);
+            font-size: var(--font-size-lg);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+
+        .category-icon {
+            font-size: var(--font-size-2xl);
+        }
+
+        .shortcuts-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .shortcuts-table th,
+        .shortcuts-table td {
+            padding: var(--spacing-md) var(--spacing-xl);
+            text-align: left;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .shortcuts-table th {
+            background: var(--color-background);
+            font-weight: 600;
+            color: var(--color-text);
+            font-size: var(--font-size-sm);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .shortcuts-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .shortcuts-table tr:hover td {
+            background: var(--color-accent);
+        }
+
+        .shortcut-key {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .key {
+            display: inline-block;
+            background: linear-gradient(180deg, #f5f5f5 0%, #e0e0e0 100%);
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            padding: 4px 10px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: var(--font-size-sm);
+            font-weight: 600;
+            color: var(--color-text);
+            box-shadow: 0 2px 0 #bbb;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .key-plus {
+            color: var(--color-muted);
+            font-weight: 500;
+        }
+
+        .shortcut-description {
+            color: var(--color-text-light);
+            font-size: var(--font-size-sm);
+        }
+
+        .search-box {
+            max-width: 500px;
+            margin: 0 auto var(--spacing-2xl);
+        }
+
+        .search-input {
+            width: 100%;
+            padding: var(--spacing-md) var(--spacing-xl);
+            font-size: var(--font-size-base);
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: var(--radius-lg);
+            background: rgba(255,255,255,0.1);
+            color: var(--color-white);
+            outline: none;
+            transition: all var(--transition-fast);
+        }
+
+        .search-input::placeholder {
+            color: rgba(255,255,255,0.6);
+        }
+
+        .search-input:focus {
+            background: rgba(255,255,255,0.2);
+            border-color: rgba(255,255,255,0.5);
+        }
+
+        @media (max-width: 768px) {
+            .shortcuts-table th,
+            .shortcuts-table td {
+                padding: var(--spacing-sm) var(--spacing-md);
+            }
+
+            .key {
+                padding: 3px 6px;
+                font-size: var(--font-size-xs);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo">
+                <img src="../images/logo.jpg" alt="Proximo Group">
+            </a>
+            <button class="mobile-menu-btn" aria-label="Toggle menu">
+                <span class="hamburger"></span>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="../index.html" class="nav-link">Home</a></li>
+                <li><a href="beginner.html" class="nav-link">Beginner</a></li>
+                <li><a href="intermediate.html" class="nav-link">Intermediate</a></li>
+                <li><a href="advanced.html" class="nav-link">Advanced</a></li>
+                <li><a href="tables.html" class="nav-link">Tables</a></li>
+                <li><a href="videos.html" class="nav-link">Videos</a></li>
+                <li><a href="shortcuts.html" class="nav-link active">Shortcuts</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <h1 class="page-title">Excel Keyboard Shortcuts</h1>
+            <p class="page-description">Master these essential keyboard shortcuts to dramatically speed up your work in Excel. Print this page for a handy reference.</p>
+        </div>
+    </header>
+
+    <!-- Shortcuts Section -->
+    <section class="shortcuts-section">
+        <div class="container">
+            <div class="shortcuts-container">
+
+                <!-- Search Box -->
+                <div class="search-box">
+                    <input type="text" class="search-input" id="shortcut-search" placeholder="Search shortcuts..." onkeyup="filterShortcuts()">
+                </div>
+
+                <!-- General Shortcuts -->
+                <div class="shortcut-category" data-category="general">
+                    <div class="category-header">
+                        <span class="category-icon">⌨️</span>
+                        General Shortcuts
+                    </div>
+                    <table class="shortcuts-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 40%;">Shortcut</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">Ctrl</span><span class="key-plus">+</span><span class="key">N</span></span></td>
+                                <td class="shortcut-description">Create a new workbook</td>
+                            </tr>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">Ctrl</span><span class="key-plus">+</span><span class="key">O</span></span></td>
+                                <td class="shortcut-description">Open an existing workbook</td>
+                            </tr>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">Ctrl</span><span class="key-plus">+</span><span class="key">S</span></span></td>
+                                <td class="shortcut-description">Save the current workbook</td>
+                            </tr>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">Ctrl</span><span class="key-plus">+</span><span class="key">W</span></span></td>
+                                <td class="shortcut-description">Close the current workbook</td>
+                            </tr>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">Ctrl</span><span class="key-plus">+</span><span class="key">P</span></span></td>
+                                <td class="shortcut-description">Print the current worksheet</td>
+                            </tr>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">Ctrl</span><span class="key-plus">+</span><span class="key">Z</span></span></td>
+                                <td class="shortcut-description">Undo the last action</td>
+                            </tr>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">Ctrl</span><span class="key-plus">+</span><span class="key">Y</span></span></td>
+                                <td class="shortcut-description">Redo the last undone action</td>
+                            </tr>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">F12</span></span></td>
+                                <td class="shortcut-description">Save As (choose location and format)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Navigation Shortcuts -->
+                <div class="shortcut-category" data-category="navigation">
+                    <div class="category-header">
+                        <span class="category-icon">🧭</span>
+                        Navigation Shortcuts
+                    </div>
+                    <table class="shortcuts-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 40%;">Shortcut</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">Ctrl</span><span class="key-plus">+</span><span class="key">Home</span></span></td>
+                                <td class="shortcut-description">Go to cell A1</td>
+                            </tr>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">Ctrl</span><span class="key-plus">+</span><span class="key">End</span></span></td>
+                                <td class="shortcut-description">Go to the last used cell in the worksheet</td>
+                            </tr>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">Ctrl</span><span class="key-plus">+</span><span class="key">G</span></span></td>
+                                <td class="shortcut-description">Open Go To dialog (jump to specific cell)</td>
+                            </tr>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">Ctrl</span><span class="key-plus">+</span><span class="key">Arrow</span></span></td>
+                                <td class="shortcut-description">Jump to the edge of data region</td>
+                            </tr>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">Ctrl</span><span class="key-plus">+</span><span class="key">Page Up</span></span></td>
+                                <td class="shortcut-description">Move to previous worksheet tab</td>
+                            </tr>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">Ctrl</span><span class="key-plus">+</span><span class="key">Page Down</span></span></td>
+                                <td class="shortcut-description">Move to next worksheet tab</td>
+                            </tr>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">F5</span></span></td>
+                                <td class="shortcut-description">Open Go To dialog</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Selection Shortcuts -->
+                <div class="shortcut-category" data-category="selection">
+                    <div class="category-header">
+                        <span class="category-icon">🎯</span>
+                        Selection Shortcuts
+                    </div>
+                    <table class="shortcuts-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 40%;">Shortcut</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">Ctrl</span><span class="key-plus">+</span><span class="key">A</span></span></td>
+                                <td class="shortcut-description">Select all cells (or current region)</td>
+                            </tr>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">Ctrl</span><span class="key-plus">+</span><span class="key">Space</span></span></td>
+                                <td class="shortcut-description">Select entire column</td>
+                            </tr>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">Shift</span><span class="key-plus">+</span><span class="key">Space</span></span></td>
+                                <td class="shortcut-description">Select entire row</td>
+                            </tr>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">Ctrl</span><span class="key-plus">+</span><span class="key">Shift</span><span class="key-plus">+</span><span class="key">End</span></span></td>
+                                <td class="shortcut-description">Select from current cell to last used cell</td>
+                            </tr>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">Shift</span><span class="key-plus">+</span><span class="key">Arrow</span></span></td>
+                                <td class="shortcut-description">Extend selection by one cell</td>
+                            </tr>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">Ctrl</span><span class="key-plus">+</span><span class="key">Shift</span><span class="key-plus">+</span><span class="key">Arrow</span></span></td>
+                                <td class="shortcut-description">Extend selection to edge of data</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Editing Shortcuts -->
+                <div class="shortcut-category" data-category="editing">
+                    <div class="category-header">
+                        <span class="category-icon">✏️</span>
+                        Editing Shortcuts
+                    </div>
+                    <table class="shortcuts-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 40%;">Shortcut</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">Ctrl</span><span class="key-plus">+</span><span class="key">C</span></span></td>
+                                <td class="shortcut-description">Copy selected cells</td>
+                            </tr>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">Ctrl</span><span class="key-plus">+</span><span class="key">X</span></span></td>
+                                <td class="shortcut-description">Cut selected cells</td>
+                            </tr>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">Ctrl</span><span class="key-plus">+</span><span class="key">V</span></span></td>
+                                <td class="shortcut-description">Paste copied/cut cells</td>
+                            </tr>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">Ctrl</span><span class="key-plus">+</span><span class="key">Alt</span><span class="key-plus">+</span><span class="key">V</span></span></td>
+                                <td class="shortcut-description">Paste Special dialog (values, formats, etc.)</td>
+                            </tr>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">F2</span></span></td>
+                                <td class="shortcut-description">Edit active cell (enter edit mode)</td>
+                            </tr>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">Delete</span></span></td>
+                                <td class="shortcut-description">Clear cell contents</td>
+                            </tr>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">Ctrl</span><span class="key-plus">+</span><span class="key">D</span></span></td>
+                                <td class="shortcut-description">Fill down (copy from cell above)</td>
+                            </tr>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">Ctrl</span><span class="key-plus">+</span><span class="key">R</span></span></td>
+                                <td class="shortcut-description">Fill right (copy from cell to the left)</td>
+                            </tr>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">Ctrl</span><span class="key-plus">+</span><span class="key">;</span></span></td>
+                                <td class="shortcut-description">Insert current date</td>
+                            </tr>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">Ctrl</span><span class="key-plus">+</span><span class="key">Shift</span><span class="key-plus">+</span><span class="key">;</span></span></td>
+                                <td class="shortcut-description">Insert current time</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Formatting Shortcuts -->
+                <div class="shortcut-category" data-category="formatting">
+                    <div class="category-header">
+                        <span class="category-icon">🎨</span>
+                        Formatting Shortcuts
+                    </div>
+                    <table class="shortcuts-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 40%;">Shortcut</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">Ctrl</span><span class="key-plus">+</span><span class="key">1</span></span></td>
+                                <td class="shortcut-description">Open Format Cells dialog</td>
+                            </tr>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">Ctrl</span><span class="key-plus">+</span><span class="key">B</span></span></td>
+                                <td class="shortcut-description">Toggle bold formatting</td>
+                            </tr>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">Ctrl</span><span class="key-plus">+</span><span class="key">I</span></span></td>
+                                <td class="shortcut-description">Toggle italic formatting</td>
+                            </tr>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">Ctrl</span><span class="key-plus">+</span><span class="key">U</span></span></td>
+                                <td class="shortcut-description">Toggle underline formatting</td>
+                            </tr>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">Ctrl</span><span class="key-plus">+</span><span class="key">Shift</span><span class="key-plus">+</span><span class="key">$</span></span></td>
+                                <td class="shortcut-description">Apply currency format</td>
+                            </tr>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">Ctrl</span><span class="key-plus">+</span><span class="key">Shift</span><span class="key-plus">+</span><span class="key">%</span></span></td>
+                                <td class="shortcut-description">Apply percentage format</td>
+                            </tr>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">Ctrl</span><span class="key-plus">+</span><span class="key">Shift</span><span class="key-plus">+</span><span class="key">&</span></span></td>
+                                <td class="shortcut-description">Apply outline border</td>
+                            </tr>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">Ctrl</span><span class="key-plus">+</span><span class="key">Shift</span><span class="key-plus">+</span><span class="key">_</span></span></td>
+                                <td class="shortcut-description">Remove all borders</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Formula Shortcuts -->
+                <div class="shortcut-category" data-category="formulas">
+                    <div class="category-header">
+                        <span class="category-icon">📐</span>
+                        Formula Shortcuts
+                    </div>
+                    <table class="shortcuts-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 40%;">Shortcut</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">=</span></span></td>
+                                <td class="shortcut-description">Start a formula</td>
+                            </tr>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">Alt</span><span class="key-plus">+</span><span class="key">=</span></span></td>
+                                <td class="shortcut-description">AutoSum (quickly insert SUM formula)</td>
+                            </tr>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">F4</span></span></td>
+                                <td class="shortcut-description">Toggle absolute/relative reference ($A$1)</td>
+                            </tr>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">Ctrl</span><span class="key-plus">+</span><span class="key">`</span></span></td>
+                                <td class="shortcut-description">Show/hide formulas in cells</td>
+                            </tr>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">Ctrl</span><span class="key-plus">+</span><span class="key">'</span></span></td>
+                                <td class="shortcut-description">Copy formula from cell above</td>
+                            </tr>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">Ctrl</span><span class="key-plus">+</span><span class="key">Shift</span><span class="key-plus">+</span><span class="key">Enter</span></span></td>
+                                <td class="shortcut-description">Enter array formula (legacy)</td>
+                            </tr>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">F9</span></span></td>
+                                <td class="shortcut-description">Calculate all worksheets</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Row/Column Shortcuts -->
+                <div class="shortcut-category" data-category="rows-columns">
+                    <div class="category-header">
+                        <span class="category-icon">📊</span>
+                        Row & Column Shortcuts
+                    </div>
+                    <table class="shortcuts-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 40%;">Shortcut</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">Ctrl</span><span class="key-plus">+</span><span class="key">+</span></span></td>
+                                <td class="shortcut-description">Insert cells, rows, or columns</td>
+                            </tr>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">Ctrl</span><span class="key-plus">+</span><span class="key">-</span></span></td>
+                                <td class="shortcut-description">Delete cells, rows, or columns</td>
+                            </tr>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">Ctrl</span><span class="key-plus">+</span><span class="key">9</span></span></td>
+                                <td class="shortcut-description">Hide selected rows</td>
+                            </tr>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">Ctrl</span><span class="key-plus">+</span><span class="key">Shift</span><span class="key-plus">+</span><span class="key">9</span></span></td>
+                                <td class="shortcut-description">Unhide rows in selection</td>
+                            </tr>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">Ctrl</span><span class="key-plus">+</span><span class="key">0</span></span></td>
+                                <td class="shortcut-description">Hide selected columns</td>
+                            </tr>
+                            <tr>
+                                <td><span class="shortcut-key"><span class="key">Ctrl</span><span class="key-plus">+</span><span class="key">Shift</span><span class="key-plus">+</span><span class="key">0</span></span></td>
+                                <td class="shortcut-description">Unhide columns in selection</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <img src="../images/logo.jpg" alt="Proximo Group" style="height: 40px;">
+                </div>
+                <p class="footer-text">Learn Microsoft Excel from beginner to advanced with free tutorials and practice files.</p>
+                <div class="footer-links">
+                    <a href="beginner.html">Beginner</a>
+                    <a href="intermediate.html">Intermediate</a>
+                    <a href="advanced.html">Advanced</a>
+                    <a href="videos.html">Videos</a>
+                    <a href="shortcuts.html">Shortcuts</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/app.js"></script>
+    <script>
+        // Search functionality for shortcuts
+        function filterShortcuts() {
+            const searchTerm = document.getElementById('shortcut-search').value.toLowerCase();
+            const categories = document.querySelectorAll('.shortcut-category');
+
+            categories.forEach(category => {
+                const rows = category.querySelectorAll('tbody tr');
+                let visibleRows = 0;
+
+                rows.forEach(row => {
+                    const text = row.textContent.toLowerCase();
+                    if (text.includes(searchTerm)) {
+                        row.style.display = '';
+                        visibleRows++;
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+
+                // Hide category if no matching rows
+                category.style.display = visibleRows > 0 || searchTerm === '' ? '' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>

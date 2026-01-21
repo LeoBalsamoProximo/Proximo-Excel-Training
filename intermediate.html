@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intermediate Excel Tutorials - Excel Mastery</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo">
+                <img src="../images/logo.jpg" alt="CVS Complete Vehicle Support">
+            </a>
+            <button class="mobile-menu-btn" aria-label="Toggle menu">
+                <span class="hamburger"></span>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="../index.html" class="nav-link">Home</a></li>
+                <li><a href="beginner.html" class="nav-link">Beginner</a></li>
+                <li><a href="intermediate.html" class="nav-link active">Intermediate</a></li>
+                <li><a href="advanced.html" class="nav-link">Advanced</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <span class="level-badge" style="background: var(--color-intermediate-light); color: var(--color-intermediate);">Intermediate</span>
+            <h1 class="page-title">Building Your Excel Skills</h1>
+            <p class="page-description">Master essential formulas, data validation, and conditional formatting to work more efficiently with your data.</p>
+        </div>
+    </header>
+
+    <!-- Modules Section -->
+    <section class="modules-section">
+        <div class="container">
+            <div class="modules-container">
+
+                <!-- Module 1: SUM Function -->
+                <div class="module-card" id="module-1">
+                    <div class="module-header" onclick="toggleModule('module-1')">
+                        <div class="module-info">
+                            <span class="module-number">1</span>
+                            <div>
+                                <h3 class="module-title">SUM Function</h3>
+                                <p class="module-subtitle">Add up numbers quickly and accurately</p>
+                            </div>
+                        </div>
+                        <span class="module-toggle">▼</span>
+                    </div>
+                    <div class="module-content">
+                        <p>The SUM function is the most commonly used function in Excel. It adds up all the numbers in a range of cells.</p>
+
+                        <div class="steps-container">
+                            <div class="step">
+                                <span class="step-number">1</span>
+                                <div class="step-content">
+                                    <h4>Basic Syntax</h4>
+                                    <p>The syntax is: <code>=SUM(number1, [number2], ...)</code><br>
+                                    You can include individual cells, ranges, or both.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">2</span>
+                                <div class="step-content">
+                                    <h4>Using a Range</h4>
+                                    <p>To sum cells B2 through B10, type: <code>=SUM(B2:B10)</code><br>
+                                    The colon (:) means "through" and includes all cells between.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">3</span>
+                                <div class="step-content">
+                                    <h4>Quick SUM with AutoSum</h4>
+                                    <p>Select a cell below or to the right of your numbers, then press Alt+= or click the AutoSum button (Σ) in the Home tab.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">4</span>
+                                <div class="step-content">
+                                    <h4>Summing Multiple Ranges</h4>
+                                    <p>You can sum non-adjacent ranges: <code>=SUM(B2:B5, D2:D5, F2:F5)</code><br>
+                                    Separate each range with a comma.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Excel Demo -->
+                        <div class="excel-demo">
+                            <div class="excel-titlebar">
+                                <div class="dots">
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                </div>
+                                <span class="title">SUMFunction.xlsx</span>
+                            </div>
+                            <div class="excel-ribbon">
+                                <span class="ribbon-tab active">Home</span>
+                                <span class="ribbon-tab">Insert</span>
+                                <span class="ribbon-tab">Formulas</span>
+                            </div>
+                            <div class="excel-formula-bar">
+                                <span class="name-box">B6</span>
+                                <span class="fx">fx</span>
+                                <span class="formula-input">=SUM(B2:B5)</span>
+                            </div>
+                            <div class="excel-table-container">
+                                <table class="excel-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="row-num"></th>
+                                            <th class="col-header">A</th>
+                                            <th class="col-header">B</th>
+                                            <th class="col-header">C</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="row-num">1</td>
+                                            <td style="font-weight: bold;">Expense</td>
+                                            <td style="font-weight: bold;">Amount</td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">2</td>
+                                            <td>Rent</td>
+                                            <td class="highlight">£1,200</td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">3</td>
+                                            <td>Utilities</td>
+                                            <td class="highlight">£150</td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">4</td>
+                                            <td>Groceries</td>
+                                            <td class="highlight">£400</td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">5</td>
+                                            <td>Transport</td>
+                                            <td class="highlight">£250</td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">6</td>
+                                            <td style="font-weight: bold;">Total</td>
+                                            <td class="selected result-cell">£2,000</td>
+                                            <td class="formula-cell">← =SUM(B2:B5)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="excel-caption">The SUM formula in B6 adds all values in the highlighted range B2:B5.</div>
+                        </div>
+
+                        <div class="tips-box">
+                            <h4>💡 Pro Tip</h4>
+                            <p>SUM ignores text and empty cells, so you don't need to worry about errors if some cells contain non-numeric data. However, cells containing the number 0 will be included.</p>
+                        </div>
+
+                        <div class="module-actions">
+                            <button class="btn btn-download" onclick="downloadExcel('sum-function')">
+                                📥 Download Practice File
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 2: AVERAGE Function -->
+                <div class="module-card" id="module-2">
+                    <div class="module-header" onclick="toggleModule('module-2')">
+                        <div class="module-info">
+                            <span class="module-number">2</span>
+                            <div>
+                                <h3 class="module-title">AVERAGE Function</h3>
+                                <p class="module-subtitle">Calculate the mean of a set of numbers</p>
+                            </div>
+                        </div>
+                        <span class="module-toggle">▼</span>
+                    </div>
+                    <div class="module-content">
+                        <p>The AVERAGE function calculates the arithmetic mean by adding all numbers and dividing by the count of numbers.</p>
+
+                        <div class="steps-container">
+                            <div class="step">
+                                <span class="step-number">1</span>
+                                <div class="step-content">
+                                    <h4>Basic Syntax</h4>
+                                    <p>The syntax is: <code>=AVERAGE(number1, [number2], ...)</code><br>
+                                    Works just like SUM but returns the mean instead of total.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">2</span>
+                                <div class="step-content">
+                                    <h4>Calculate Average of a Range</h4>
+                                    <p>To find the average of cells C2 through C10: <code>=AVERAGE(C2:C10)</code><br>
+                                    This adds all values and divides by how many cells contain numbers.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">3</span>
+                                <div class="step-content">
+                                    <h4>Empty Cells vs. Zero</h4>
+                                    <p>Important: Empty cells are ignored in the count, but cells containing 0 are included. This affects your average differently!</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">4</span>
+                                <div class="step-content">
+                                    <h4>Using AutoSum for AVERAGE</h4>
+                                    <p>Click the dropdown arrow next to AutoSum (Σ) and select "Average" to quickly calculate the average of adjacent cells.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Excel Demo -->
+                        <div class="excel-demo">
+                            <div class="excel-titlebar">
+                                <div class="dots">
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                </div>
+                                <span class="title">AVERAGEFunction.xlsx</span>
+                            </div>
+                            <div class="excel-ribbon">
+                                <span class="ribbon-tab active">Home</span>
+                                <span class="ribbon-tab">Insert</span>
+                                <span class="ribbon-tab">Formulas</span>
+                            </div>
+                            <div class="excel-formula-bar">
+                                <span class="name-box">C7</span>
+                                <span class="fx">fx</span>
+                                <span class="formula-input">=AVERAGE(C2:C6)</span>
+                            </div>
+                            <div class="excel-table-container">
+                                <table class="excel-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="row-num"></th>
+                                            <th class="col-header">A</th>
+                                            <th class="col-header">B</th>
+                                            <th class="col-header">C</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="row-num">1</td>
+                                            <td style="font-weight: bold;">Student</td>
+                                            <td style="font-weight: bold;">Subject</td>
+                                            <td style="font-weight: bold;">Score</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">2</td>
+                                            <td>Alice</td>
+                                            <td>Math</td>
+                                            <td class="highlight">92</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">3</td>
+                                            <td>Bob</td>
+                                            <td>Math</td>
+                                            <td class="highlight">78</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">4</td>
+                                            <td>Carol</td>
+                                            <td>Math</td>
+                                            <td class="highlight">85</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">5</td>
+                                            <td>David</td>
+                                            <td>Math</td>
+                                            <td class="highlight">88</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">6</td>
+                                            <td>Emma</td>
+                                            <td>Math</td>
+                                            <td class="highlight">95</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">7</td>
+                                            <td colspan="2" style="font-weight: bold; text-align: right;">Class Average:</td>
+                                            <td class="selected result-cell">87.6</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="excel-caption">AVERAGE calculates (92+78+85+88+95)/5 = 87.6</div>
+                        </div>
+
+                        <div class="tips-box">
+                            <h4>💡 Pro Tip</h4>
+                            <p>Related functions: Use MEDIAN for the middle value (less affected by outliers), MAX for the highest value, and MIN for the lowest value in a range.</p>
+                        </div>
+
+                        <div class="module-actions">
+                            <button class="btn btn-download" onclick="downloadExcel('average-function')">
+                                📥 Download Practice File
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 3: Brackets in Formulas -->
+                <div class="module-card" id="module-3">
+                    <div class="module-header" onclick="toggleModule('module-3')">
+                        <div class="module-info">
+                            <span class="module-number">3</span>
+                            <div>
+                                <h3 class="module-title">Brackets in Formulas</h3>
+                                <p class="module-subtitle">Control the order of operations in calculations</p>
+                            </div>
+                        </div>
+                        <span class="module-toggle">▼</span>
+                    </div>
+                    <div class="module-content">
+                        <p>Understanding the order of operations (PEMDAS/BODMAS) and using parentheses correctly is crucial for accurate calculations in Excel.</p>
+
+                        <div class="steps-container">
+                            <div class="step">
+                                <span class="step-number">1</span>
+                                <div class="step-content">
+                                    <h4>Order of Operations</h4>
+                                    <p>Excel follows mathematical order: Parentheses first, then Exponents, then Multiplication/Division (left to right), then Addition/Subtraction (left to right).</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">2</span>
+                                <div class="step-content">
+                                    <h4>Why Parentheses Matter</h4>
+                                    <p><code>=10+5*2</code> equals 20 (multiplication first)<br>
+                                    <code>=(10+5)*2</code> equals 30 (parentheses first)<br>
+                                    Use parentheses to control which operations happen first.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">3</span>
+                                <div class="step-content">
+                                    <h4>Nested Parentheses</h4>
+                                    <p>You can nest parentheses for complex calculations. Excel evaluates from innermost to outermost: <code>=((A1+B1)*C1)/D1</code></p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">4</span>
+                                <div class="step-content">
+                                    <h4>Common Use Case: Percentages</h4>
+                                    <p>To calculate 20% markup: <code>=Price*(1+0.20)</code><br>
+                                    The parentheses ensure 1+0.20 is calculated before multiplying.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Excel Demo -->
+                        <div class="excel-demo">
+                            <div class="excel-titlebar">
+                                <div class="dots">
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                </div>
+                                <span class="title">BracketsFormulas.xlsx</span>
+                            </div>
+                            <div class="excel-ribbon">
+                                <span class="ribbon-tab active">Home</span>
+                                <span class="ribbon-tab">Insert</span>
+                                <span class="ribbon-tab">Formulas</span>
+                            </div>
+                            <div class="excel-formula-bar">
+                                <span class="name-box">C2</span>
+                                <span class="fx">fx</span>
+                                <span class="formula-input">=A2+B2*10</span>
+                            </div>
+                            <div class="excel-table-container">
+                                <table class="excel-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="row-num"></th>
+                                            <th class="col-header">A</th>
+                                            <th class="col-header">B</th>
+                                            <th class="col-header">C</th>
+                                            <th class="col-header">D</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="row-num">1</td>
+                                            <td style="font-weight: bold;">Value 1</td>
+                                            <td style="font-weight: bold;">Value 2</td>
+                                            <td style="font-weight: bold;">Without ()</td>
+                                            <td style="font-weight: bold;">With ()</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">2</td>
+                                            <td>5</td>
+                                            <td>3</td>
+                                            <td class="selected">35</td>
+                                            <td style="background: #E2EFDA;">80</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">3</td>
+                                            <td colspan="2" style="text-align: right; font-size: 12px; color: #666;">Formula:</td>
+                                            <td class="formula-cell" style="font-size: 11px;">=A2+B2*10</td>
+                                            <td class="formula-cell" style="font-size: 11px;">=(A2+B2)*10</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">4</td>
+                                            <td colspan="4" style="background: #FFF3CD; padding: 10px; font-size: 12px;">
+                                                <strong>Without ():</strong> 5 + (3×10) = 5 + 30 = 35<br>
+                                                <strong>With ():</strong> (5+3) × 10 = 8 × 10 = 80
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="excel-caption">Parentheses change which operation happens first, dramatically affecting the result.</div>
+                        </div>
+
+                        <div class="tips-box">
+                            <h4>💡 Pro Tip</h4>
+                            <p>When in doubt, add parentheses! They make your formulas clearer and ensure calculations happen in the order you intend. Excel color-codes matching parentheses to help you track them.</p>
+                        </div>
+
+                        <div class="module-actions">
+                            <button class="btn btn-download" onclick="downloadExcel('brackets-formulas')">
+                                📥 Download Practice File
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 4: SUMIF Function -->
+                <div class="module-card" id="module-4">
+                    <div class="module-header" onclick="toggleModule('module-4')">
+                        <div class="module-info">
+                            <span class="module-number">4</span>
+                            <div>
+                                <h3 class="module-title">SUMIF Function</h3>
+                                <p class="module-subtitle">Sum values based on a condition</p>
+                            </div>
+                        </div>
+                        <span class="module-toggle">▼</span>
+                    </div>
+                    <div class="module-content">
+                        <p>SUMIF adds values in a range that meet a specific condition. It's perfect for summing sales by category, expenses by type, and more.</p>
+
+                        <div class="steps-container">
+                            <div class="step">
+                                <span class="step-number">1</span>
+                                <div class="step-content">
+                                    <h4>Basic Syntax</h4>
+                                    <p><code>=SUMIF(range, criteria, [sum_range])</code><br>
+                                    <strong>range:</strong> The cells to check for the condition<br>
+                                    <strong>criteria:</strong> The condition to match<br>
+                                    <strong>sum_range:</strong> The cells to sum (optional if same as range)</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">2</span>
+                                <div class="step-content">
+                                    <h4>Text Criteria</h4>
+                                    <p>To sum sales where category is "Electronics":<br>
+                                    <code>=SUMIF(A:A, "Electronics", B:B)</code><br>
+                                    Text criteria should be in quotes.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">3</span>
+                                <div class="step-content">
+                                    <h4>Number Criteria with Operators</h4>
+                                    <p>Use comparison operators in quotes:<br>
+                                    <code>=SUMIF(B:B, ">100")</code> - sums values greater than 100<br>
+                                    <code>=SUMIF(B:B, "<>0")</code> - sums non-zero values</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">4</span>
+                                <div class="step-content">
+                                    <h4>Using Cell References in Criteria</h4>
+                                    <p>Reference a cell value: <code>=SUMIF(A:A, E1, B:B)</code><br>
+                                    This sums B values where A matches the value in E1.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Excel Demo -->
+                        <div class="excel-demo">
+                            <div class="excel-titlebar">
+                                <div class="dots">
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                </div>
+                                <span class="title">SUMIFFunction.xlsx</span>
+                            </div>
+                            <div class="excel-ribbon">
+                                <span class="ribbon-tab">Home</span>
+                                <span class="ribbon-tab">Insert</span>
+                                <span class="ribbon-tab active">Formulas</span>
+                            </div>
+                            <div class="excel-formula-bar">
+                                <span class="name-box">E2</span>
+                                <span class="fx">fx</span>
+                                <span class="formula-input">=SUMIF(A2:A7,"North",B2:B7)</span>
+                            </div>
+                            <div class="excel-table-container">
+                                <table class="excel-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="row-num"></th>
+                                            <th class="col-header">A</th>
+                                            <th class="col-header">B</th>
+                                            <th class="col-header">C</th>
+                                            <th class="col-header">D</th>
+                                            <th class="col-header">E</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="row-num">1</td>
+                                            <td style="font-weight: bold;">Region</td>
+                                            <td style="font-weight: bold;">Sales</td>
+                                            <td></td>
+                                            <td style="font-weight: bold;">Region</td>
+                                            <td style="font-weight: bold;">Total</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">2</td>
+                                            <td style="background: #DBEAFE;">North</td>
+                                            <td style="background: #DBEAFE;">£5,200</td>
+                                            <td></td>
+                                            <td>North</td>
+                                            <td class="selected result-cell">£13,100</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">3</td>
+                                            <td>South</td>
+                                            <td>£3,800</td>
+                                            <td></td>
+                                            <td>South</td>
+                                            <td style="background: #E2EFDA;">£7,650</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">4</td>
+                                            <td style="background: #DBEAFE;">North</td>
+                                            <td style="background: #DBEAFE;">£4,100</td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">5</td>
+                                            <td>South</td>
+                                            <td>£3,850</td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">6</td>
+                                            <td style="background: #DBEAFE;">North</td>
+                                            <td style="background: #DBEAFE;">£3,800</td>
+                                            <td></td>
+                                            <td colspan="2" class="formula-cell" style="font-size: 11px;">=SUMIF(A2:A7,"North",B2:B7)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="excel-caption">SUMIF adds only the sales (B) where Region (A) equals "North": £5,200 + £4,100 + £3,800 = £13,100</div>
+                        </div>
+
+                        <div class="tips-box">
+                            <h4>💡 Pro Tip</h4>
+                            <p>Use wildcards in criteria: * matches any characters, ? matches a single character. For example, "North*" matches "North", "Northeast", "Northwest", etc.</p>
+                        </div>
+
+                        <div class="module-actions">
+                            <button class="btn btn-download" onclick="downloadExcel('sumif-function')">
+                                📥 Download Practice File
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 5: Data Validation -->
+                <div class="module-card" id="module-5">
+                    <div class="module-header" onclick="toggleModule('module-5')">
+                        <div class="module-info">
+                            <span class="module-number">5</span>
+                            <div>
+                                <h3 class="module-title">Data Validation</h3>
+                                <p class="module-subtitle">Create dropdown lists and input rules</p>
+                            </div>
+                        </div>
+                        <span class="module-toggle">▼</span>
+                    </div>
+                    <div class="module-content">
+                        <p>Data validation helps ensure data quality by restricting what users can enter in cells. Create dropdown lists, set number ranges, and display input messages.</p>
+
+                        <div class="steps-container">
+                            <div class="step">
+                                <span class="step-number">1</span>
+                                <div class="step-content">
+                                    <h4>Access Data Validation</h4>
+                                    <p>Select the cells where you want to add validation, then go to Data tab → Data Validation (in the Data Tools group).</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">2</span>
+                                <div class="step-content">
+                                    <h4>Create a Dropdown List</h4>
+                                    <p>In the Settings tab, choose "List" from Allow dropdown. Enter items separated by commas in Source: <code>Yes,No,Maybe</code> or reference a range like <code>=$F$1:$F$5</code></p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">3</span>
+                                <div class="step-content">
+                                    <h4>Set Number Restrictions</h4>
+                                    <p>Choose "Whole number" or "Decimal" from Allow, then set conditions like "between 1 and 100" to restrict valid entries.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">4</span>
+                                <div class="step-content">
+                                    <h4>Add Input Messages & Alerts</h4>
+                                    <p>Use the Input Message tab to show help text when the cell is selected. Use the Error Alert tab to customize the error message for invalid entries.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Excel Demo -->
+                        <div class="excel-demo">
+                            <div class="excel-titlebar">
+                                <div class="dots">
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                </div>
+                                <span class="title">DataValidation.xlsx</span>
+                            </div>
+                            <div class="excel-ribbon">
+                                <span class="ribbon-tab">Home</span>
+                                <span class="ribbon-tab">Insert</span>
+                                <span class="ribbon-tab active">Data</span>
+                            </div>
+                            <div class="excel-formula-bar">
+                                <span class="name-box">B2</span>
+                                <span class="fx">fx</span>
+                                <span class="formula-input"></span>
+                            </div>
+                            <div class="excel-table-container">
+                                <table class="excel-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="row-num"></th>
+                                            <th class="col-header">A</th>
+                                            <th class="col-header">B</th>
+                                            <th class="col-header">C</th>
+                                            <th class="col-header">D</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="row-num">1</td>
+                                            <td style="font-weight: bold;">Product</td>
+                                            <td style="font-weight: bold;">Category ▼</td>
+                                            <td style="font-weight: bold;">Qty (1-100)</td>
+                                            <td style="font-weight: bold;">Status ▼</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">2</td>
+                                            <td>Widget A</td>
+                                            <td class="selected" style="position: relative;">Electronics <span style="float: right;">▼</span></td>
+                                            <td>25</td>
+                                            <td>Active <span style="float: right;">▼</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">3</td>
+                                            <td>Widget B</td>
+                                            <td>Furniture <span style="float: right;">▼</span></td>
+                                            <td>50</td>
+                                            <td>Active <span style="float: right;">▼</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">4</td>
+                                            <td>Widget C</td>
+                                            <td>Clothing <span style="float: right;">▼</span></td>
+                                            <td>75</td>
+                                            <td>Inactive <span style="float: right;">▼</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">5</td>
+                                            <td colspan="4" style="background: #E8F4FD; font-size: 12px; padding: 10px;">
+                                                <strong>Validation Rules:</strong><br>
+                                                Column B: List (Electronics, Furniture, Clothing, Other)<br>
+                                                Column C: Whole number between 1 and 100<br>
+                                                Column D: List (Active, Inactive)
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="excel-caption">Dropdown arrows (▼) indicate cells with data validation lists. Users select from predefined options.</div>
+                        </div>
+
+                        <div class="tips-box">
+                            <h4>💡 Pro Tip</h4>
+                            <p>Store your dropdown list values in a separate hidden sheet or named range. This makes it easier to update the options later without editing the validation settings.</p>
+                        </div>
+
+                        <div class="module-actions">
+                            <button class="btn btn-download" onclick="downloadExcel('data-validation')">
+                                📥 Download Practice File
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 6: Conditional Formatting -->
+                <div class="module-card" id="module-6">
+                    <div class="module-header" onclick="toggleModule('module-6')">
+                        <div class="module-info">
+                            <span class="module-number">6</span>
+                            <div>
+                                <h3 class="module-title">Conditional Formatting</h3>
+                                <p class="module-subtitle">Automatically highlight cells based on their values</p>
+                            </div>
+                        </div>
+                        <span class="module-toggle">▼</span>
+                    </div>
+                    <div class="module-content">
+                        <p>Conditional formatting automatically changes cell appearance (colors, icons, bars) based on values or conditions. It makes patterns and outliers in data immediately visible.</p>
+
+                        <div class="steps-container">
+                            <div class="step">
+                                <span class="step-number">1</span>
+                                <div class="step-content">
+                                    <h4>Access Conditional Formatting</h4>
+                                    <p>Select your data range, then go to Home tab → Conditional Formatting. You'll see several rule types to choose from.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">2</span>
+                                <div class="step-content">
+                                    <h4>Highlight Cells Rules</h4>
+                                    <p>Highlight cells that are greater than, less than, equal to, or contain specific text. Example: Highlight all sales greater than £1000 in green.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">3</span>
+                                <div class="step-content">
+                                    <h4>Color Scales</h4>
+                                    <p>Apply gradient colors across your data range. Low values get one color, high values get another. Great for heatmaps and identifying trends.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">4</span>
+                                <div class="step-content">
+                                    <h4>Data Bars & Icon Sets</h4>
+                                    <p>Data bars add in-cell bar charts. Icon sets add symbols (arrows, traffic lights, stars) based on value ranges. Both help visualize relative values.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Excel Demo -->
+                        <div class="excel-demo">
+                            <div class="excel-titlebar">
+                                <div class="dots">
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                </div>
+                                <span class="title">ConditionalFormatting.xlsx</span>
+                            </div>
+                            <div class="excel-ribbon">
+                                <span class="ribbon-tab active">Home</span>
+                                <span class="ribbon-tab">Insert</span>
+                                <span class="ribbon-tab">Data</span>
+                            </div>
+                            <div class="excel-formula-bar">
+                                <span class="name-box">B2</span>
+                                <span class="fx">fx</span>
+                                <span class="formula-input">92</span>
+                            </div>
+                            <div class="excel-table-container">
+                                <table class="excel-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="row-num"></th>
+                                            <th class="col-header">A</th>
+                                            <th class="col-header">B</th>
+                                            <th class="col-header">C</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="row-num">1</td>
+                                            <td style="font-weight: bold;">Student</td>
+                                            <td style="font-weight: bold;">Score</td>
+                                            <td style="font-weight: bold;">Grade</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">2</td>
+                                            <td>Alice</td>
+                                            <td style="background: linear-gradient(to right, #63BE7B 92%, transparent 92%);">92</td>
+                                            <td style="background: #C6EFCE; color: #006100;">A</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">3</td>
+                                            <td>Bob</td>
+                                            <td style="background: linear-gradient(to right, #FFEB84 65%, transparent 65%);">65</td>
+                                            <td style="background: #FFEB9C; color: #9C5700;">C</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">4</td>
+                                            <td>Carol</td>
+                                            <td style="background: linear-gradient(to right, #63BE7B 88%, transparent 88%);">88</td>
+                                            <td style="background: #C6EFCE; color: #006100;">B+</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">5</td>
+                                            <td>David</td>
+                                            <td style="background: linear-gradient(to right, #F8696B 45%, transparent 45%);">45</td>
+                                            <td style="background: #FFC7CE; color: #9C0006;">F</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">6</td>
+                                            <td>Emma</td>
+                                            <td style="background: linear-gradient(to right, #63BE7B 95%, transparent 95%);">95</td>
+                                            <td style="background: #C6EFCE; color: #006100;">A</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="excel-caption">Column B uses data bars (length = score). Column C uses color highlighting (green=A/B, yellow=C, red=F).</div>
+                        </div>
+
+                        <div class="tips-box">
+                            <h4>💡 Pro Tip</h4>
+                            <p>You can create custom rules using formulas. For example, highlight an entire row if one cell meets a condition using <code>=$C2="Complete"</code> (the $ before column letter is key for row-based formatting).</p>
+                        </div>
+
+                        <div class="module-actions">
+                            <button class="btn btn-download" onclick="downloadExcel('conditional-formatting')">
+                                📥 Download Practice File
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section class="quiz-section" id="quiz">
+        <div class="container">
+            <div class="quiz-container">
+                <div class="quiz-card">
+                    <div class="quiz-header">
+                        <h2>Intermediate Quiz</h2>
+                        <p class="quiz-progress">Test your knowledge</p>
+                        <div class="quiz-progress-bar">
+                            <div class="quiz-progress-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="quiz-body" id="quiz-content">
+                        <!-- Quiz Start Screen -->
+                        <div class="quiz-start" id="quiz-start">
+                            <h3>Ready to Test Your Knowledge?</h3>
+                            <p>Take this quiz to see how well you've learned the intermediate Excel concepts.</p>
+                            <div class="quiz-info">
+                                <div class="quiz-info-item">
+                                    <span class="number">6</span>
+                                    <span class="label">Questions</span>
+                                </div>
+                                <div class="quiz-info-item">
+                                    <span class="number">∞</span>
+                                    <span class="label">Attempts</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary" onclick="startQuiz('intermediate')">Start Quiz</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navigation -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">Ready for Advanced Excel?</h2>
+                <p class="cta-text">Learn powerful lookup functions and multi-criteria formulas used by Excel professionals.</p>
+                <a href="advanced.html" class="btn btn-primary btn-large">Continue to Advanced →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <img src="../images/logo.jpg" alt="CVS Complete Vehicle Support" style="height: 40px;">
+                </div>
+                <p class="footer-text">Learn Microsoft Excel from beginner to advanced with free tutorials and practice files.</p>
+                <div class="footer-links">
+                    <a href="beginner.html">Beginner</a>
+                    <a href="intermediate.html">Intermediate</a>
+                    <a href="advanced.html">Advanced</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/quiz.js"></script>
+    <script src="../js/excel-generator.js"></script>
+</body>
+</html>

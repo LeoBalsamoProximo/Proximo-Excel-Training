@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel Mastery - Learn Microsoft Excel from Beginner to Advanced</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <img src="images/logo.jpg" alt="CVS Complete Vehicle Support">
+            </a>
+            <button class="mobile-menu-btn" aria-label="Toggle menu">
+                <span class="hamburger"></span>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link active">Home</a></li>
+                <li><a href="pages/beginner.html" class="nav-link">Beginner</a></li>
+                <li><a href="pages/intermediate.html" class="nav-link">Intermediate</a></li>
+                <li><a href="pages/advanced.html" class="nav-link">Advanced</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">Master Microsoft Excel</h1>
+                <p class="hero-subtitle">From complete beginner to advanced user. Learn with step-by-step tutorials, interactive examples, and downloadable practice files.</p>
+                <div class="hero-buttons">
+                    <a href="#levels" class="btn btn-primary">Start Learning</a>
+                    <a href="pages/beginner.html" class="btn btn-secondary">Beginner Guide</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">14</span>
+                        <span class="stat-label">Tutorials</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">3</span>
+                        <span class="stat-label">Skill Levels</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">14</span>
+                        <span class="stat-label">Practice Files</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="excel-mock-preview">
+                    <div class="mock-titlebar">
+                        <span class="mock-dot red"></span>
+                        <span class="mock-dot yellow"></span>
+                        <span class="mock-dot green"></span>
+                        <span class="mock-title">Sample.xlsx</span>
+                    </div>
+                    <div class="mock-formula-bar">
+                        <span class="cell-ref">B2</span>
+                        <span class="formula">=SUM(B2:B5)</span>
+                    </div>
+                    <table class="excel-preview-table">
+                        <thead>
+                            <tr>
+                                <th class="row-header"></th>
+                                <th>A</th>
+                                <th>B</th>
+                                <th>C</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="row-header">1</td>
+                                <td>Product</td>
+                                <td>Sales</td>
+                                <td>Region</td>
+                            </tr>
+                            <tr>
+                                <td class="row-header">2</td>
+                                <td>Widget A</td>
+                                <td class="highlight-cell">£1,200</td>
+                                <td>North</td>
+                            </tr>
+                            <tr>
+                                <td class="row-header">3</td>
+                                <td>Widget B</td>
+                                <td>£850</td>
+                                <td>South</td>
+                            </tr>
+                            <tr>
+                                <td class="row-header">4</td>
+                                <td>Widget C</td>
+                                <td>£2,100</td>
+                                <td>East</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Difficulty Levels Section -->
+    <section id="levels" class="levels-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Choose Your Learning Path</h2>
+                <p class="section-subtitle">Select your skill level and start mastering Excel today</p>
+            </div>
+
+            <div class="levels-grid">
+                <!-- Beginner Card -->
+                <div class="level-card beginner">
+                    <div class="level-badge">Beginner</div>
+                    <div class="level-icon">🌱</div>
+                    <h3 class="level-title">Getting Started</h3>
+                    <p class="level-description">Learn the fundamentals of Excel including basic formatting, navigation, and essential features.</p>
+                    <ul class="level-topics">
+                        <li>Basic Formatting</li>
+                        <li>Freeze Panes</li>
+                        <li>Fonts and Colors</li>
+                        <li>Cell Formats</li>
+                    </ul>
+                    <div class="level-meta">
+                        <span class="module-count">4 Modules</span>
+                        <span class="quiz-indicator">+ Quiz</span>
+                    </div>
+                    <a href="pages/beginner.html" class="btn btn-level">Start Beginner Course</a>
+                </div>
+
+                <!-- Intermediate Card -->
+                <div class="level-card intermediate">
+                    <div class="level-badge">Intermediate</div>
+                    <div class="level-icon">📈</div>
+                    <h3 class="level-title">Building Skills</h3>
+                    <p class="level-description">Master essential formulas, data validation, and conditional formatting to work more efficiently.</p>
+                    <ul class="level-topics">
+                        <li>SUM & AVERAGE Functions</li>
+                        <li>SUMIF Function</li>
+                        <li>Data Validation</li>
+                        <li>Conditional Formatting</li>
+                        <li>+ 2 more modules</li>
+                    </ul>
+                    <div class="level-meta">
+                        <span class="module-count">6 Modules</span>
+                        <span class="quiz-indicator">+ Quiz</span>
+                    </div>
+                    <a href="pages/intermediate.html" class="btn btn-level">Start Intermediate Course</a>
+                </div>
+
+                <!-- Advanced Card -->
+                <div class="level-card advanced">
+                    <div class="level-badge">Advanced</div>
+                    <div class="level-icon">🚀</div>
+                    <h3 class="level-title">Expert Level</h3>
+                    <p class="level-description">Learn powerful lookup functions and multi-criteria formulas used by Excel professionals.</p>
+                    <ul class="level-topics">
+                        <li>XLOOKUP Function</li>
+                        <li>SUMIFS Function</li>
+                        <li>IFS Function</li>
+                        <li>AVERAGEIF Function</li>
+                    </ul>
+                    <div class="level-meta">
+                        <span class="module-count">4 Modules</span>
+                        <span class="quiz-indicator">+ Quiz</span>
+                    </div>
+                    <a href="pages/advanced.html" class="btn btn-level">Start Advanced Course</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">How You'll Learn</h2>
+                <p class="section-subtitle">Our platform is designed to make learning Excel easy and effective</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📝</div>
+                    <h3 class="feature-title">Step-by-Step Guides</h3>
+                    <p class="feature-description">Clear, detailed instructions walk you through each concept with expandable sections for easy learning.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3 class="feature-title">Visual Examples</h3>
+                    <p class="feature-description">Excel-style mock tables show you exactly what to do, with highlighted cells and formula demonstrations.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📥</div>
+                    <h3 class="feature-title">Practice Files</h3>
+                    <p class="feature-description">Download real Excel files to practice each skill. Files include sample data and instructions.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">✅</div>
+                    <h3 class="feature-title">Knowledge Quizzes</h3>
+                    <p class="feature-description">Test your understanding with quizzes at each level. Get instant feedback and track your progress.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">Ready to Become an Excel Expert?</h2>
+                <p class="cta-text">Start with the basics or jump to your skill level. All tutorials are free!</p>
+                <a href="pages/beginner.html" class="btn btn-primary btn-large">Begin Your Journey</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <img src="images/logo.jpg" alt="CVS Complete Vehicle Support" style="height: 40px;">
+                </div>
+                <p class="footer-text">Learn Microsoft Excel from beginner to advanced with free tutorials and practice files.</p>
+                <div class="footer-links">
+                    <a href="pages/beginner.html">Beginner</a>
+                    <a href="pages/intermediate.html">Intermediate</a>
+                    <a href="pages/advanced.html">Advanced</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
